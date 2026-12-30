@@ -1,6 +1,6 @@
-# Pipit-Term-plugins
+# PipitTerm-Plugins
 
-PipitTerm 的独立插件仓库。主程序仓库：<https://github.com/WoChen5770/PipitTerm>。本仓库继续使用 `Pipit-Term-plugins` 名称和原有注册表地址。
+PipitTerm 的独立插件仓库：<https://github.com/WoChen5770/PipitTerm-Plugins>。主程序仓库：<https://github.com/WoChen5770/PipitTerm>。原插件仓库已直接改名，历史与发行资源保持不变，旧地址自动跳转。
 
 ## 目录
 
@@ -40,7 +40,7 @@ macOS CI 和发布构建使用 `macos-15-intel` runner，通过显式 Rust targe
 
 仓库通过固定非 Latest GitHub Release（标签 `registry`）托管静态索引文件：
 
-- 官方地址：`https://github.com/WoChen5770/Pipit-Term-plugins/releases/download/registry/registry.json`
+- 官方地址：`https://github.com/WoChen5770/PipitTerm-Plugins/releases/download/registry/registry.json`
 - 自动重建：每次发布任意 `plugin-<tool>-v<version>` Release 后，`plugin-release.yml` 中的 `publish-registry` 任务会全量扫描所有非草稿、非预发布的插件 Release，按工具各自选取最高 SemVer 版本，结合 `catalog-meta.json` 与对应 `.sha256` 校验值重新生成并覆盖上传 `registry.json`。
 - 文案更新与手动重建：推送 `main` 分支修改 `catalog-meta.json` 或 `scripts/build-registry.py` 会触发 `.github/workflows/plugin-registry.yml` 仅刷新索引（不重编译二进制）。如需回退某个有问题的插件版本，先在 GitHub Releases 删除对应的 `plugin-<tool>-v<version>` Release，再手动触发 `Plugin registry` workflow，`registry.json` 会自动回退到上一最高正式版本。
 - 并发安全：`plugin-release.yml` 与 `plugin-registry.yml` 共享 `concurrency: { group: plugin-registry, cancel-in-progress: false }`，确保索引发布串行执行。

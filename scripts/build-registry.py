@@ -21,7 +21,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 SCHEMA_VERSION = 1
-DEFAULT_REPO = "WoChen5770/Pipit-Term-plugins"
+DEFAULT_REPO = "WoChen5770/PipitTerm-Plugins"
 DEFAULT_USER_AGENT = "pipit-term-plugins-registry-builder"
 UINT64_MAX = (1 << 64) - 1
 

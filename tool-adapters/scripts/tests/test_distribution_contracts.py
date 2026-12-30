@@ -1,4 +1,4 @@
-"""Contract tests for the independent Pipit-Term-plugins repository."""
+"""Contract tests for the independent PipitTerm-Plugins repository."""
 
 from __future__ import annotations
 

@@ -41,7 +41,7 @@ def make_release(
     tag_override: str | None = None,
 ) -> tuple[dict, dict[str, str]]:
     tag = tag_override or f"plugin-{tool}-v{version}"
-    base = f"https://github.com/WoChen5770/Pipit-Term-plugins/releases/download/{tag}"
+    base = f"https://github.com/WoChen5770/PipitTerm-Plugins/releases/download/{tag}"
     assets = []
     sha_map: dict[str, str] = {}
     for platform, arch_label, size, digest in targets:
@@ -279,7 +279,7 @@ class BuildRegistryTests(unittest.TestCase):
             {
                 "name": "pipit-xftp-1.0.0-macos-arm64.pipit-plugin",
                 "size": 1234,
-                "browser_download_url": "https://github.com/WoChen5770/Pipit-Term-plugins/releases/download/plugin-xftp-v1.0.0/pipit-xftp-1.0.0-macos-arm64.pipit-plugin",
+                "browser_download_url": "https://github.com/WoChen5770/PipitTerm-Plugins/releases/download/plugin-xftp-v1.0.0/pipit-xftp-1.0.0-macos-arm64.pipit-plugin",
             }
         )
 
@@ -384,11 +384,11 @@ class BuildRegistryTests(unittest.TestCase):
                 return json.dumps(page2).encode("utf-8"), {}
             return (
                 json.dumps(page1).encode("utf-8"),
-                {"link": '<https://api.github.com/repos/WoChen5770/Pipit-Term-plugins/releases?per_page=100&page=2>; rel="next"'},
+                {"link": '<https://api.github.com/repos/WoChen5770/PipitTerm-Plugins/releases?per_page=100&page=2>; rel="next"'},
             )
 
         with patch.object(build_registry, "_http_get_bytes", side_effect=fake_get):
-            fetched = build_registry.fetch_github_releases("WoChen5770/Pipit-Term-plugins", token="tok")
+            fetched = build_registry.fetch_github_releases("WoChen5770/PipitTerm-Plugins", token="tok")
         self.assertEqual(len(fetched), 2)
         self.assertEqual(len(calls), 2)
         self.assertEqual(calls[0][1]["Authorization"], "Bearer tok")
