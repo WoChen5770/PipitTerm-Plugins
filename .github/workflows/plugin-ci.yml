@@ -2,6 +2,8 @@ name: Plugin CI
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'tool-adapters/**'
       - 'scripts/**'

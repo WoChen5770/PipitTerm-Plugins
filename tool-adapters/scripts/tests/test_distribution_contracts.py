@@ -114,6 +114,8 @@ class PluginDistributionContracts(unittest.TestCase):
         self.assertNotIn("External tool compatibility", PLUGIN_WORKFLOW)
 
     def test_plugin_ci_builds_all_adapters_from_the_plugin_subdirectory(self):
+        self.assertRegex(PLUGIN_CI, r"(?s)push:\s+branches:\s+- main\s+paths:")
+        self.assertNotIn("tags:", PLUGIN_CI)
         for path in ("tool-adapters/**", ".github/workflows/**"):
             self.assertGreaterEqual(PLUGIN_CI.count(path), 2, path)
         self.assertIn("cargo test --locked --manifest-path tool-adapters/Cargo.toml --lib", PLUGIN_CI)
