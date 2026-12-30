@@ -15,6 +15,7 @@ permissions:
 concurrency:
   group: plugin-registry
   cancel-in-progress: false
+  queue: max
 
 jobs:
   publish-registry:
@@ -48,8 +49,8 @@ jobs:
           make_latest: 'false'
           fail_on_unmatched_files: true
           body: |
-            Static online plugin registry index for Pipit Term (`registry.json`).
+            Static online plugin registry index for PipitTerm (`registry.json`).
             Generated automatically from published `plugin-<tool>-v<version>` releases.
-            This release does not contain a Pipit Term application update.
+            This release does not contain a PipitTerm application update.
           files: |
             registry.json

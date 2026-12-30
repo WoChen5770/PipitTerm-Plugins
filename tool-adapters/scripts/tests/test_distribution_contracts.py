@@ -230,8 +230,11 @@ class PluginDistributionContracts(unittest.TestCase):
     def test_plugin_lives_in_its_own_subdirectory_and_uses_shared_main_repo_protocol(self):
         self.assertFalse((REPO_ROOT / "Cargo.toml").exists())
         self.assertIn("[workspace]", CARGO)
-        self.assertIn('pipit-core = { git = "https://github.com/WoChen5770/Pipit-Term", branch = "main" }', CARGO)
-        self.assertIn('pipit-plugin-ipc = { git = "https://github.com/WoChen5770/Pipit-Term", branch = "main" }', CARGO)
+        sdk_dependencies = re.findall(r'pipit-(?:core|plugin-ipc) = \{ git = "https://github.com/WoChen5770/PipitTerm", rev = "([a-f0-9]{40})" \}', CARGO)
+        self.assertEqual(len(sdk_dependencies), 2)
+        self.assertEqual(len(set(sdk_dependencies)), 1)
+        lock = (PLUGIN_ROOT / "Cargo.lock").read_text(encoding="utf-8-sig")
+        self.assertEqual(lock.count(f'git+https://github.com/WoChen5770/PipitTerm?rev={sdk_dependencies[0]}#{sdk_dependencies[0]}'), 2)
         for tool in TOOLS:
             self.assertIn(f'name = "pipit-{tool}"', CARGO)
             source = (PLUGIN_ROOT / "src/bin" / f"{tool}.rs").read_text(encoding="utf-8-sig")

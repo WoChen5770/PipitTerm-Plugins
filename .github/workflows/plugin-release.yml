@@ -175,8 +175,9 @@ jobs:
           fail_on_unmatched_files: true
           name: '${{ needs.resolve.outputs.tool }} plugin ${{ needs.resolve.outputs.version }}'
           body: |
-            Download the `.pipit-plugin` package and `.sha256` for your platform, then import the package in Pipit Term → Settings → Plugin Management.
-            This independent release does not contain a Pipit Term application update.
+            Built with the PipitTerm SDK for the PipitTerm executable and macOS app bundle.
+            Download the `.pipit-plugin` package and `.sha256` for your platform, then import the package in PipitTerm → Settings → Plugin Management.
+            This independent release does not contain a PipitTerm application update.
           files: |
             dist/*.pipit-plugin
             dist/*.pipit-plugin.sha256
@@ -189,6 +190,7 @@ jobs:
     concurrency:
       group: plugin-registry
       cancel-in-progress: false
+      queue: max
     permissions:
       contents: write
     steps:
@@ -216,8 +218,8 @@ jobs:
           make_latest: 'false'
           fail_on_unmatched_files: true
           body: |
-            Static online plugin registry index for Pipit Term (`registry.json`).
+            Static online plugin registry index for PipitTerm (`registry.json`).
             Generated automatically from published `plugin-<tool>-v<version>` releases.
-            This release does not contain a Pipit Term application update.
+            This release does not contain a PipitTerm application update.
           files: |
             registry.json

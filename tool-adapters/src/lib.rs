@@ -153,6 +153,14 @@ mod tests {
         fixture.state(r#"{"schema_version":1,"enabled":true}"#);
         let layout = validate_plugin_state(ToolId::Putty, &fixture.executable()).unwrap();
         assert_eq!(
+            layout.main_executable.file_name().unwrap(),
+            if cfg!(windows) {
+                "PipitTerm.exe"
+            } else {
+                "PipitTerm"
+            }
+        );
+        assert_eq!(
             layout.main_executable,
             fixture.0.join(APP_EXECUTABLE_NAME)
         );

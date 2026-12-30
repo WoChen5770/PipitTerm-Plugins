@@ -1,16 +1,26 @@
 # Pipit-Term-plugins
 
-Pipit Term 的独立插件仓库。主程序仓库：<https://github.com/WoChen5770/Pipit-Term>。
+PipitTerm 的独立插件仓库。主程序仓库：<https://github.com/WoChen5770/PipitTerm>。本仓库继续使用 `Pipit-Term-plugins` 名称和原有注册表地址。
 
 ## 目录
 
 - `tool-adapters/`：Xshell、PuTTY、SecureCRT、WinSCP、FileZilla、Xftp 适配器（Windows x86_64 / macOS arm64）
-- `catalog-meta.json`：五款适配器的静态展示元数据（中英文名称、简介、协议分类与插件类型）
+- `catalog-meta.json`：六款适配器的静态展示元数据（中英文名称、简介、协议分类与插件类型）
 - `scripts/build-registry.py`：仅依赖 Python 3 标准库的在线索引生成脚本（扫描正式 `plugin-<tool>-v<version>` Release 并生成 `registry.json`）
 
 后续插件按名称放入独立子目录，不放在仓库根目录。
 
 ## 构建与发布
+
+适配器通过 `tool-adapters/Cargo.toml` 中固定提交的 `pipit-core` 和 `pipit-plugin-ipc` 依赖对齐 PipitTerm。更新 SDK 时同步更新并提交 `tool-adapters/Cargo.lock`，避免 `--locked` 构建继续使用旧依赖。
+
+当前主程序布局为 Windows 的 `<安装目录>/PipitTerm.exe` 和 macOS 的 `/Applications/PipitTerm.app/Contents/MacOS/PipitTerm`，macOS Bundle Identifier 为 `com.pipit.term`。插件 ID、程序名、包格式与 IPC 协议保持不变。
+
+Windows 本地构建（版本号仅为示例）：
+
+```powershell
+./tool-adapters/scripts/package-plugin.ps1 -Tool putty -Version 1.2.3
+```
 
 macOS 本地构建：
 

@@ -13,13 +13,13 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "Pipit Term"
-            VALUE "FileDescription", "Pipit Term external tool adapter for FileZilla"
+            VALUE "CompanyName", "Pipit"
+            VALUE "FileDescription", "PipitTerm external tool adapter for FileZilla"
             VALUE "FileVersion", "@FILEVERSION_STRING@"
             VALUE "InternalName", "pipit-filezilla"
-            VALUE "LegalCopyright", "Copyright (c) Pipit Term contributors"
+            VALUE "LegalCopyright", "Copyright (c) PipitTerm contributors"
             VALUE "OriginalFilename", "pipit-filezilla.exe"
-            VALUE "ProductName", "Pipit Term FileZilla Adapter"
+            VALUE "ProductName", "PipitTerm FileZilla Adapter"
             VALUE "ProductVersion", "@PRODUCTVERSION@"
         END
     END

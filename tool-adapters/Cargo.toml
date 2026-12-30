@@ -10,8 +10,8 @@ build = "build.rs"
 [workspace]
 
 [dependencies]
-pipit-core = { git = "https://github.com/WoChen5770/Pipit-Term", branch = "main" }
-pipit-plugin-ipc = { git = "https://github.com/WoChen5770/Pipit-Term", branch = "main" }
+pipit-core = { git = "https://github.com/WoChen5770/PipitTerm", rev = "7c2bfe0f6ea79598171fe737cf5afdeea30944b5" }
+pipit-plugin-ipc = { git = "https://github.com/WoChen5770/PipitTerm", rev = "7c2bfe0f6ea79598171fe737cf5afdeea30944b5" }
 tokio = { version = "1.44", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "macros"] }
 zeroize = { version = "1.8", features = ["derive"] }
 

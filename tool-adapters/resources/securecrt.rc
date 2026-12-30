@@ -13,13 +13,13 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "Pipit Term"
-            VALUE "FileDescription", "Pipit Term external tool adapter for SecureCRT"
+            VALUE "CompanyName", "Pipit"
+            VALUE "FileDescription", "PipitTerm external tool adapter for SecureCRT"
             VALUE "FileVersion", "@FILEVERSION_STRING@"
             VALUE "InternalName", "pipit-securecrt"
-            VALUE "LegalCopyright", "Copyright (c) Pipit Term contributors"
+            VALUE "LegalCopyright", "Copyright (c) PipitTerm contributors"
             VALUE "OriginalFilename", "pipit-securecrt.exe"
-            VALUE "ProductName", "Pipit Term SecureCRT Adapter"
+            VALUE "ProductName", "PipitTerm SecureCRT Adapter"
             VALUE "ProductVersion", "@PRODUCTVERSION@"
         END
     END

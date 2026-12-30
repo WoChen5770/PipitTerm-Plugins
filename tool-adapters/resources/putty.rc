@@ -13,13 +13,13 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "Pipit Term"
-            VALUE "FileDescription", "Pipit Term external tool adapter for PuTTY"
+            VALUE "CompanyName", "Pipit"
+            VALUE "FileDescription", "PipitTerm external tool adapter for PuTTY"
             VALUE "FileVersion", "@FILEVERSION_STRING@"
             VALUE "InternalName", "pipit-putty"
-            VALUE "LegalCopyright", "Copyright (c) Pipit Term contributors"
+            VALUE "LegalCopyright", "Copyright (c) PipitTerm contributors"
             VALUE "OriginalFilename", "pipit-putty.exe"
-            VALUE "ProductName", "Pipit Term PuTTY Adapter"
+            VALUE "ProductName", "PipitTerm PuTTY Adapter"
             VALUE "ProductVersion", "@PRODUCTVERSION@"
         END
     END
